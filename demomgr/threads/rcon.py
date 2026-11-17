@@ -11,7 +11,7 @@ AUTH_RESPONSE = 2
 EXECCOMMAND = 2
 RESPONSE_VALUE = 0
 
-MAKE_SURE = "Is TF2 running with -usercon and net_start?"
+MAKE_SURE = "Is TF2 running with -usercon, +ip 0.0.0.0 (not always required) and +net_start?"
 
 class RCONPacketSizeError(ValueError):
 	pass
