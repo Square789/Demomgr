@@ -138,6 +138,7 @@ DEFAULT = {
 	"preview_demos": True,
 	"rcon_port": 27015,
 	"rcon_pwd": None,
+	"rcon_autoconnect": False,
 	"steam_path": None,
 	"ui_remember": {
 		"launch_tf2": [],
@@ -169,6 +170,7 @@ _SCHEMA = Schema(
 		"preview_demos": bool,
 		"rcon_port": IntClipper(0, 65535),
 		"rcon_pwd": Or(None, StringClipper(CNST.RCON_PWD_MAX)),
+		"rcon_autoconnect": bool,
 		"steam_path": Or(None, StringClipper(CNST.PATH_MAX)),
 		"ui_remember": {
 			"launch_tf2": RememberListValidator(

@@ -131,6 +131,8 @@ class Settings(BaseDialog):
 			bookmark setting. (bool)
 		"rcon_pwd": Password to use for RCON connections. (str | None)
 		"rcon_port": Port to use for RCON connections. (int)
+		"rcon_autoconnect": Whether to attempt a RCON connection when the Play
+			dialog is opened. (bool)
 
 	Widget state remembering:
 		0: Last visited section
@@ -160,6 +162,7 @@ class Settings(BaseDialog):
 		self.preview_var = tk.BooleanVar(value = self.cfg.preview_demos)
 		self.ui_style_var = tk.StringVar(value = self.cfg.ui_theme)
 		self.lazyreload_var = tk.BooleanVar(value = self.cfg.lazy_reload)
+		self.rcon_autoconnect_var = tk.BooleanVar(value = self.cfg.rcon_autoconnect)
 		self._selectedpane_var = tk.IntVar()
 
 		master.grid_columnconfigure((0, 1), weight = 1)
@@ -304,6 +307,18 @@ class Settings(BaseDialog):
 		self.rcon_port_entry = DmgrEntry(rcon_port_labelframe, -1)
 		self.rcon_port_entry.grid(column = 0, row = 0, sticky = "ew")
 
+		rcon_other_labelframe = ttk.LabelFrame(
+			suboptions_pane, padding=8, labelwidget=frmd_label(suboptions_pane, "Other")
+		)
+		rcon_other_labelframe.grid_columnconfigure(0, weight=1)
+		rcon_autoconnect_checkbtn = ttk.Checkbutton(
+			rcon_other_labelframe,
+			style = "Contained.TCheckbutton",
+			variable = self.rcon_autoconnect_var,
+			text = "Autoconnect when opening Play dialog",
+		)
+		rcon_autoconnect_checkbtn.grid(column=0, row=0, sticky="ew", ipadx = 4)
+
 		# === File manager pane ===
 		file_manager_labelframe = ttk.LabelFrame(
 			suboptions_pane, padding = 8, labelwidget = frmd_label(suboptions_pane, "File manager")
@@ -348,7 +363,7 @@ class Settings(BaseDialog):
 			"Interface": (display_labelframe, date_format_labelframe),
 			"Information reading": (datagrab_labelframe, eventread_labelframe),
 			"Paths": (path_labelframe,),
-			"RCON": (rcon_pwd_labelframe, rcon_port_labelframe),
+			"RCON": (rcon_pwd_labelframe, rcon_port_labelframe, rcon_other_labelframe),
 			"File manager": (file_manager_labelframe, custom_file_manager_arg_labelframe),
 		}
 
@@ -460,6 +475,7 @@ class Settings(BaseDialog):
 			"lazy_reload": self.lazyreload_var.get(),
 			"rcon_pwd": self.rcon_pwd_entry.get() or None,
 			"rcon_port": int(self.rcon_port_entry.get() or 0),
+			"rcon_autoconnect": self.rcon_autoconnect_var.get(),
 		}
 
 		for key, e, name in (

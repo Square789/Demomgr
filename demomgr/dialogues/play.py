@@ -469,6 +469,9 @@ class Play(BaseDialog):
 		self._set_gototick_command()
 		self._update_demo_commands_var()
 
+		if self.cfg.rcon_autoconnect:
+			self.rcon_connect_button.invoke()
+
 	def get_user_data(self, user_dir: str) -> t.Tuple[t.Optional[str], t.Optional[str]]:
 		"""
 		Retrieves a user's information.
@@ -633,6 +636,7 @@ class Play(BaseDialog):
 		self.animate_spinner = True
 		self.rcon_connect_button.configure(text = "Cancel", command = self._rcon_cancel)
 		with self.rcon_text:
+			self.rcon_text.replace("status0", "status1", "Connecting")
 			for i in range(3):
 				self._rcon_txt_set_line(i, "")
 		self.rcon_threadgroup.start_thread(
